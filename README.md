@@ -1,59 +1,85 @@
-# ListaPeliculas
+# Lista de Películas y Tareas (Angular 20)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.2.
+Proyecto didáctico con Angular 20 (standalone components) que incluye dos ejercicios:
 
-## Development server
+- Lista de Películas con detalles (rutas, *ngFor, *ngIf, servicio con mock)
+- Lista de Tareas con toggle de completado (*ngFor, *ngIf, *ngClass, servicio con mock)
 
-To start a local development server, run:
+## Requisitos
+
+- Node.js 18+ (recomendado LTS)
+- Angular CLI 20.x instalado globalmente
 
 ```bash
+npm install -g @angular/cli
+```
+
+## Ejecutar en desarrollo
+
+```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abre `http://localhost:4200/`.
 
-## Code scaffolding
+### Navegación
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+En `app.component.html` hay dos botones para cambiar entre vistas:
 
-```bash
-ng generate component component-name
+- Películas → ruta `/`
+- Tareas → ruta `/tasks`
+
+También puedes navegar directamente escribiendo la URL.
+
+## Estructura relevante
+
+```
+src/
+  app/
+    app.component.ts
+    app.component.html
+    app.routes.ts
+    Components/
+      movie-list/
+        movie-list.component.ts
+        movie-list.component.html
+      movie-detail/
+        movie-detail.component.ts
+        movie-detail.component.html
+      task-list/
+        task-list.component.ts
+        task-list.component.html
+    Services/
+      movies.service.ts
+      tasks.service.ts
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Servicios con datos mock
+
+- `Services/movies.service.ts`: expone `getMovies()` y `getMovieById(id)`.
+- `Services/tasks.service.ts`: expone `getTasks()` y `toggleTask(id)`.
+
+## Rutas
+
+Definidas en `app.routes.ts`:
+
+- `/` → `MovieListComponent`
+- `/movies/:id` → `MovieDetailComponent`
+- `/tasks` → `TaskListComponent`
+
+## Prácticas de Angular cubiertas
+
+- Componentes standalone
+- Router (rutas y navegación)
+- Servicios con datos mock
+- Directivas estructurales: `*ngFor`, `*ngIf`, `ng-template`
+- Enlace de propiedades y eventos (`[prop]`, `(event)`), `ngClass`
+
+## Scripts útiles
 
 ```bash
-ng generate --help
+ng build          # Compilar
+ng test           # Unit tests (si están configurados)
+ng generate ...   # Scaffolding
 ```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
