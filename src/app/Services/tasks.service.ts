@@ -9,9 +9,9 @@ export interface Task {
 @Injectable({ providedIn: 'root' })
 export class TasksService {
   private tasks: Task[] = [
-    { id: 1, title: 'Preparar la clase de Angular', completed: true },
+    { id: 1, title: 'Preparar clase de Angular', completed: true },
     { id: 2, title: 'Corregir ejercicios de TypeScript', completed: false },
-    { id: 3, title: 'Revisar proyecto Firebase', completed: false }
+    { id: 3, title: 'Revisar proyecto Firebase', completed: false },
   ];
 
   getTasks(): Task[] {
@@ -20,8 +20,6 @@ export class TasksService {
 
   toggleTask(id: number): void {
     const task = this.tasks.find(t => t.id === id);
-    if (task) {
-      task.completed = !task.completed;
-    }
+    if (task) task.completed = !task.completed;
   }
 }

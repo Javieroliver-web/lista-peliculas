@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { AppComponent } from './app/app.component';
+import { routes } from './app/app.routes';
 
-@Component({
-selector: 'app-root',
-templateUrl: './app.html'
-})
-export class AppComponent {}
+bootstrapApplication(AppComponent, {
+  providers: [provideRouter(routes)]
+}).catch((err: unknown) => console.error(err));
